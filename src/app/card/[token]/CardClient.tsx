@@ -85,7 +85,7 @@ export function CardClient({ token }: { token: string }) {
     return (
       <div className="min-h-screen">
         <AppNav current="card" />
-        <p className="p-8 text-center text-[#7a2e2a]">{error}</p>
+        <p className="p-8 pb-24 text-center text-[#7a2e2a] md:pb-10">{error}</p>
       </div>
     );
   }
@@ -94,7 +94,7 @@ export function CardClient({ token }: { token: string }) {
     return (
       <div className="min-h-screen">
         <AppNav current="card" />
-        <p className="p-8 text-center">Chargement de votre carte…</p>
+        <p className="p-8 pb-24 text-center md:pb-10">Chargement de votre carte…</p>
       </div>
     );
   }
@@ -102,7 +102,7 @@ export function CardClient({ token }: { token: string }) {
   return (
     <div className="min-h-screen">
       <AppNav restaurantName={data.restaurantName} logoUrl={data.logoUrl} current="card" />
-      <main className="mx-auto max-w-md px-4 py-8">
+      <main className="mx-auto max-w-md px-4 py-8 pb-24 md:pb-10">
         {banner ? (
           <div className="mb-4 overflow-hidden rounded-[28px] bg-[#1c1410] text-[#fffaf3] shadow-xl">
             <div className="flex items-center justify-between px-4 pt-3 text-[11px] uppercase tracking-[0.18em] text-[#e8d7b0]">

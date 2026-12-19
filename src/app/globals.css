@@ -29,6 +29,15 @@
 html,
 body {
   min-height: 100%;
+  overflow-x: hidden;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
 }
 
 body {
@@ -92,4 +101,12 @@ textarea {
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.16), transparent 28%),
     linear-gradient(180deg, #2a211c 0%, #16110e 100%);
+}
+
+.admin-touch button,
+.admin-touch a.rounded-full,
+.admin-touch input,
+.admin-touch select,
+.admin-touch textarea {
+  min-height: 44px;
 }

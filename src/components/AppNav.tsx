@@ -7,11 +7,17 @@ export function AppNav({
 }: {
   restaurantName?: string;
   logoUrl?: string | null;
-  current?: "home" | "scan" | "admin" | "card";
+  current?: "home" | "scan" | "admin" | "card" | "scanner";
 }) {
+  const links = [
+    { href: "/scan", id: "scan", label: "Client" },
+    { href: "/admin/scanner", id: "scanner", label: "Scanner Caisse" },
+    { href: "/admin", id: "admin", label: "Admin" },
+  ] as const;
+
   return (
     <header className="sticky top-0 z-30 border-b border-[#e4d5c0] bg-[#fffaf3]/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <Link href="/" className="flex min-w-0 items-center gap-3">
           {logoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -24,21 +30,20 @@ export function AppNav({
             </p>
           </span>
         </Link>
-        <nav className="flex shrink-0 gap-2 text-sm">
-          <Link
-            href="/scan"
-            className={`rounded-full px-3 py-1.5 ${current === "scan" ? "bg-[#7a2e2a] text-white" : "bg-[#f0e4d2] text-[#1c1410]"}`}
-            style={current === "scan" ? { color: "#fff" } : undefined}
-          >
-            Client
-          </Link>
-          <Link
-            href="/admin"
-            className={`rounded-full px-3 py-1.5 ${current === "admin" ? "bg-[#7a2e2a] text-white" : "bg-[#f0e4d2] text-[#1c1410]"}`}
-            style={current === "admin" ? { color: "#fff" } : undefined}
-          >
-            Admin
-          </Link>
+        <nav className="hidden shrink-0 flex-wrap gap-2 text-sm md:flex">
+          {links.map((link) => {
+            const active = current === link.id;
+            return (
+              <Link
+                key={link.id}
+                href={link.href}
+                className={`rounded-full px-3 py-1.5 ${active ? "bg-[#7a2e2a] text-white" : "bg-[#f0e4d2] text-[#1c1410]"}`}
+                style={active ? { color: "#fff" } : undefined}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
       </div>
     </header>

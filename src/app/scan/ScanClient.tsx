@@ -18,7 +18,6 @@ type Session = {
 type ScanResponse = {
   error?: string;
   customer?: { cardToken: string; firstName: string; stamps: number };
-  showGoogleReview?: boolean;
   returning?: boolean;
 };
 
@@ -31,8 +30,6 @@ export function ScanClient() {
   const [session, setSession] = useState<Session | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [reviewOpen, setReviewOpen] = useState(false);
-  const [pendingCard, setPendingCard] = useState<string | null>(null);
   const [form, setForm] = useState({
     firstName: "",
     lastName: "",
@@ -102,36 +99,13 @@ export function ScanClient() {
     }
     if (!payload.customer) return;
     window.localStorage.setItem(STORAGE_KEY, payload.customer.cardToken);
-    setPendingCard(payload.customer.cardToken);
-    if (payload.showGoogleReview) {
-      setReviewOpen(true);
-      return;
-    }
     goToCard(payload.customer.cardToken);
-  }
-
-  async function leaveGoogleReview() {
-    if (!pendingCard) return;
-    setBusy(true);
-    await fetch("/api/scan/review", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ cardToken: pendingCard }),
-    });
-    setBusy(false);
-    goToCard(pendingCard);
-  }
-
-  function skipGoogleReview() {
-    if (!pendingCard) return;
-    setReviewOpen(false);
-    goToCard(pendingCard);
   }
 
   return (
     <div className="min-h-screen">
       <AppNav restaurantName={session?.restaurantName} logoUrl={session?.logoUrl} current="scan" />
-      <main className="mx-auto max-w-lg px-4 py-8">
+      <main className="mx-auto max-w-lg px-4 py-8 pb-24 md:pb-10">
         <section className="rounded-[28px] border border-[#e4d5c0] bg-[#fffaf3] p-6 shadow-sm">
           <p className="text-xs uppercase tracking-[0.22em] text-[#7a2e2a]">Inscription fidélité</p>
           <h1 className="mt-2 font-serif text-3xl">Bienvenue</h1>
@@ -191,36 +165,6 @@ export function ScanClient() {
           )}
         </section>
       </main>
-
-      {reviewOpen && session ? (
-        <div className="fixed inset-0 z-40 flex items-end justify-center bg-black/50 p-4 sm:items-center">
-          <div className="w-full max-w-md rounded-[28px] bg-[#fffaf3] p-6 shadow-2xl">
-            <p className="text-xs uppercase tracking-[0.2em] text-[#7a2e2a]">Votre avis compte</p>
-            <h2 className="mt-2 font-serif text-3xl">Laissez-nous votre avis sur Google</h2>
-            <p className="mt-3 text-[#6f6258]">
-              Un commentaire sincère aide {session.restaurantName}. Partagez votre retour
-              d&apos;expérience sur Google.
-            </p>
-            <a
-              href={session.googleReviewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(event) => {
-                event.preventDefault();
-                window.open(session.googleReviewUrl, "_blank", "noopener,noreferrer");
-                void leaveGoogleReview();
-              }}
-              className="mt-5 flex w-full items-center justify-center rounded-full bg-[#1c1410] px-4 py-3 text-white"
-              style={{ color: "#fff" }}
-            >
-              Donner mon avis sur Google
-            </a>
-            <button onClick={skipGoogleReview} className="mt-3 w-full text-sm text-[#6f6258] underline">
-              Peut-être plus tard
-            </button>
-          </div>
-        </div>
-      ) : null}
     </div>
   );
 }

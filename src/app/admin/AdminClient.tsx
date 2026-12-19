@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import QRCode from "qrcode";
 import { AppNav } from "@/components/AppNav";
 
@@ -65,6 +66,7 @@ const FILTERS = [
 ] as const;
 
 export function AdminClient() {
+  const searchParams = useSearchParams();
   const [tab, setTab] = useState<"qr" | "stats" | "clients" | "offres" | "params">("qr");
   const [birthdayNotice, setBirthdayNotice] = useState<string | null>(null);
   const [stats, setStats] = useState<Stats | null>(null);
@@ -106,6 +108,18 @@ export function AdminClient() {
   useEffect(() => {
     refresh().catch(() => setNotice("Impossible de charger l'espace restaurateur."));
   }, []);
+
+  useEffect(() => {
+    function applyOffersTab() {
+      const tabParam = searchParams.get("tab");
+      if (tabParam === "offers" || tabParam === "offres" || window.location.hash === "#offers") {
+        setTab("offres");
+      }
+    }
+    applyOffersTab();
+    window.addEventListener("hashchange", applyOffersTab);
+    return () => window.removeEventListener("hashchange", applyOffersTab);
+  }, [searchParams]);
 
   const scanUrl = useMemo(() => {
     if (!settings || typeof window === "undefined") return "";
@@ -256,9 +270,16 @@ export function AdminClient() {
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="admin-touch min-h-screen overflow-x-hidden">
       <AppNav restaurantName={settings?.restaurantName} logoUrl={settings?.logoUrl} current="admin" />
-      <main className="mx-auto max-w-6xl px-4 py-6">
+      <main className="mx-auto max-w-6xl overflow-x-hidden px-4 py-6 pb-24 md:pb-10">
+        <a
+          href="/admin/scanner"
+          className="mb-5 flex min-h-11 w-full items-center justify-center rounded-full bg-[#7a2e2a] px-4 py-3 text-white"
+          style={{ color: "#fff" }}
+        >
+          Ouvrir le Scanner Caisse
+        </a>
         <div className="mb-5 flex flex-wrap gap-2">
           {[
             ["qr", "QR Code"],
@@ -273,18 +294,11 @@ export function AdminClient() {
                 setTab(id as typeof tab);
                 setNotice(null);
               }}
-              className={`rounded-full px-4 py-2 text-sm ${tab === id ? "bg-[#7a2e2a] text-white" : "bg-[#fffaf3]"}`}
+              className={`min-h-11 rounded-full px-4 py-2 text-sm ${tab === id ? "bg-[#7a2e2a] text-white" : "bg-[#fffaf3]"}`}
             >
               {label}
             </button>
           ))}
-          <a
-            href="/admin/scanner"
-            className="rounded-full bg-[#1c1410] px-4 py-2 text-sm text-white"
-            style={{ color: "#fff" }}
-          >
-            Scanner Caisse
-          </a>
         </div>
         {notice ? <p className="mb-4 rounded-2xl bg-[#f3e6c8] px-4 py-3 text-sm">{notice}</p> : null}
         {settings?.demoMode ? (
@@ -462,7 +476,7 @@ export function AdminClient() {
         ) : null}
 
         {tab === "offres" ? (
-          <section className="grid gap-4 lg:grid-cols-[1fr_1.1fr]">
+          <section id="offers" className="grid gap-4 lg:grid-cols-[1fr_1.1fr]">
             <form onSubmit={createOffer} className="rounded-[28px] bg-[#fffaf3] p-6 shadow-sm">
               <h1 className="font-serif text-3xl">Offres personnalisées</h1>
               <div className="mt-4 space-y-3">

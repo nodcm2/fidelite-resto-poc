@@ -5,7 +5,7 @@ Application web de fidélité restaurant, entièrement en français.
 ## Parcours
 
 - `/` : choix entre l'expérience client et l'espace restaurateur
-- `/scan?token=...` : inscription unique 18+, popup d'avis Google, création de la carte Wallet
+- `/scan?token=...` : inscription unique 18+, création de la carte Wallet, puis redirection vers `/card/[token]`
 - `/card/[token]` : carte Wallet mobile, QR à présenter en caisse, boutons Apple Wallet / Google Wallet, notifications
 - `/admin` : QR d'inscription, statistiques, clients, offres Wallet, paramètres
 - `/admin/scanner` : le caissier scanne le QR de la carte client pour créditer un tampon
@@ -13,7 +13,7 @@ Application web de fidélité restaurant, entièrement en français.
 Le client scanne le QR du restaurant une seule fois pour s'inscrire. Les visites suivantes sont créditées uniquement par le scanner caisse.
 
 Les visites 1 à 10 remplissent la carte jusqu'à 10/10 et débloquent le repas 15 €, sans remettre les tampons à 0.
-Le 11e passage affiche une confirmation caissier. « Confirmer le 11e passage (15 €) & remettre à 0 » valide la récompense et relance une nouvelle carte.
+Le 11e passage affiche une confirmation caissier. « Confirmer la 11e visite et remettre à 0/10 » valide la récompense et relance une nouvelle carte.
 
 ## Données personnelles (RGPD)
 
@@ -30,6 +30,8 @@ npm run dev
 ```
 
 Ouvrez ensuite [http://localhost:3000](http://localhost:3000).
+
+L'application est une PWA mobile-first. Sur Android Chrome, une bannière propose l'installation native. Sur iPhone, utilisez Partager → Sur l'écran d'accueil.
 
 Si `DATABASE_URL` n'est pas défini, le serveur utilise automatiquement la base embarquée PGlite dans `.pglite/`. Aucune installation PostgreSQL n'est nécessaire pour le POC local.
 

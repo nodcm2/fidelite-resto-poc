@@ -56,7 +56,7 @@ export function WalletPreview({ token, platform }: { token: string; platform: "a
   return (
     <div className="min-h-screen">
       <AppNav current="card" />
-      <main className="mx-auto max-w-md px-4 py-8">
+      <main className="mx-auto max-w-md px-4 py-8 pb-24 md:pb-10">
         <p className="text-xs uppercase tracking-[0.2em] text-[#7a2e2a]">
           {platform === "apple" ? "Apple Wallet" : "Google Wallet"} · aperçu POC
         </p>
