@@ -1,0 +1,10 @@
+{
+  "name": "Fidélité Restaurant — POC",
+  "short_name": "Fidélité",
+  "description": "Carte de fidélité restaurant",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6efe4",
+  "theme_color": "#4d1c1a",
+  "lang": "fr"
+}

@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #1c1410;
+  --paper: #f6efe4;
+  --cream: #fffaf3;
+  --wine: #7a2e2a;
+  --wine-deep: #4d1c1a;
+  --gold: #c4a46a;
+  --gold-soft: #e8d7b0;
+  --olive: #3f5344;
+  --muted: #6f6258;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-cream: var(--cream);
+  --color-wine: var(--wine);
+  --color-gold: var(--gold);
+  --font-sans: var(--font-outfit);
+  --font-serif: var(--font-fraunces);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(196, 164, 106, 0.18), transparent 32%),
+    linear-gradient(180deg, #f8f1e6 0%, #efe4d4 100%);
+  color: var(--ink);
+  font-family: var(--font-outfit), sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-serif {
+  font-family: var(--font-fraunces), serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.review-link {
+  color: #e8d7b0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a.text-white,
+a .text-white {
+  color: #fff;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.stamp-pop {
+  animation: stampPop 700ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+@keyframes stampPop {
+  0% {
+    transform: scale(0.4) rotate(-18deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.12) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.card-shine {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.16), transparent 28%),
+    linear-gradient(180deg, #2a211c 0%, #16110e 100%);
+}
